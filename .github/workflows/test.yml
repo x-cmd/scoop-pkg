@@ -1,0 +1,46 @@
+# 在 Windows runner 上真装一次 —— bucket manifest 只是文本，装得上才算数。
+#
+# 触发：workflow_dispatch（要写权限，陌生人触发不了）
+name: scoop-test
+
+on:
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: "要装的包（空格分隔）"
+        required: true
+        default: "spinip token-actuary"
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-latest
+    steps:
+      - name: 装 scoop
+        run: |
+          Invoke-WebRequest -Uri https://get.scoop.sh -OutFile install.ps1
+          ./install.ps1 -RunAsAdministrator
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          scoop --version
+
+      - name: 加 bucket
+        run: |
+          scoop bucket add x-cmd https://github.com/x-cmd/scoop-pkg
+          scoop bucket list
+
+      - name: 装包并跑一下
+        run: |
+          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          foreach ($p in ($env:PACKAGES -split ' ')) {
+            if (-not $p) { continue }
+            Write-Host "==> scoop install x-cmd/$p"
+            scoop install "x-cmd/$p"
+            & $p --version
+          }
+        env:
+          PACKAGES: ${{ inputs.packages }}
+
+      - name: 装完列一下
+        run: scoop list
