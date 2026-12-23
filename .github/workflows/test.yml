@@ -22,17 +22,20 @@ jobs:
         run: |
           Invoke-WebRequest -Uri https://get.scoop.sh -OutFile install.ps1
           ./install.ps1 -RunAsAdministrator
-          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
+          # 每个 step 是新 shell ⇒ PATH 要写进 GITHUB_PATH 才能跨 step 生效
+          echo "$env:USERPROFILE\scoop\shims" >> $env:GITHUB_PATH
+          echo "$env:USERPROFILE\scoop\bin" >> $env:GITHUB_PATH
           scoop --version
 
       - name: 加 bucket
         run: |
           scoop bucket add x-cmd https://github.com/x-cmd/scoop-pkg
           scoop bucket list
+          # 确认 manifest 真在 bucket 里
+          Get-ChildItem "$env:USERPROFILE\scoop\buckets\x-cmd" -Recurse -Filter *.json | Select-Object -First 5 Name
 
       - name: 装包并跑一下
         run: |
-          $env:PATH = "$env:USERPROFILE\scoop\shims;$env:PATH"
           foreach ($p in ($env:PACKAGES -split ' ')) {
             if (-not $p) { continue }
             Write-Host "==> scoop install x-cmd/$p"
