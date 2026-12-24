@@ -3,12 +3,8 @@
   "description": "Self-contained Simplified/Traditional Chinese converter — a pure-Rust OpenCC reimplementation.",
   "homepage": "https://github.com/ljh-sh/zhhz",
   "license": "Apache-2.0",
-  "architecture": {
-    "x64": {
-      "url": "https://github.com/ljh-sh/zhhz/releases/download/v0.8.4/zhhz-x86_64-pc-windows-gnu.tar.xz",
-      "hash": "sha256:87cb46789fbc45a8a5d8de97d2e42498573b37d2542bde4bf283bb8164396310"
-    }
-  },
+  "url": "https://github.com/ljh-sh/zhhz/releases/download/v0.8.4/zhhz-x86_64-pc-windows-gnu.tar.xz",
+  "hash": "sha256:87cb46789fbc45a8a5d8de97d2e42498573b37d2542bde4bf283bb8164396310",
   "bin": [
     [
       "bin/zhhz.exe",
