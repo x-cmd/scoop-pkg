@@ -9,8 +9,6 @@
       "hash": "sha256:06f7f1fe81e725533a830e7ed4dffa3e3c4f5c6198d622c8f420d13b1df1e903"
     }
   },
-  "url": "https://github.com/x-cmd-pkgbuild/resvg/releases/download/v1.0.0-dev/win.x64.0.tar.xz",
-  "hash": "sha256:06f7f1fe81e725533a830e7ed4dffa3e3c4f5c6198d622c8f420d13b1df1e903",
   "bin": [
     [
       "resvg.exe",

@@ -9,8 +9,6 @@
       "hash": "sha256:071d2ef0343edff0d3e217b83a8d4f120265d85bcfe6b24d929aa7866262c9ec"
     }
   },
-  "url": "https://github.com/spinip/spinip/releases/download/v0.4.1/spinip-0.4.1-x86_64-windows.zip",
-  "hash": "sha256:071d2ef0343edff0d3e217b83a8d4f120265d85bcfe6b24d929aa7866262c9ec",
   "bin": [
     [
       "spinip-0.4.1-x86_64-windows/spinip.exe",
