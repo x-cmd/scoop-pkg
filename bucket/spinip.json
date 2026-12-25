@@ -1,13 +1,13 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Speed-pin the fastest edge IPs to your /etc/hosts — a zero-daemon Zig CLI.",
   "homepage": "https://github.com/spinip/spinip",
   "license": "MIT",
-  "url": "https://github.com/spinip/spinip/releases/download/v0.4.1/spinip-0.4.1-x86_64-windows.zip",
-  "hash": "sha256:071d2ef0343edff0d3e217b83a8d4f120265d85bcfe6b24d929aa7866262c9ec",
+  "url": "https://github.com/spinip/spinip/releases/download/v0.5.0/spinip-0.5.0-x86_64-windows.zip",
+  "hash": "sha256:b2748509252c5c5477de0bd44075949fe37d0542f15d8ed7429d4ebde23321b7",
   "bin": [
     [
-      "spinip-0.4.1-x86_64-windows/spinip.exe",
+      "spinip-0.5.0-x86_64-windows/spinip.exe",
       "spinip"
     ]
   ]
